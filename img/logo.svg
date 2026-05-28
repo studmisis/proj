@@ -1,0 +1,68 @@
+<svg width="1200" height="400" viewBox="0 0 1200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset="1" stop-color="#0E2D46"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="250" y1="80" x2="950" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#61F5FF"/>
+      <stop offset="1" stop-color="#9B7CFF"/>
+    </linearGradient>
+
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="400" rx="32" fill="url(#bg)"/>
+
+  <!-- Futuristic skyline / cottages -->
+  <g filter="url(#glow)">
+    <path d="M180 250L260 170L340 250" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M250 180V260H330V250" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M360 250L455 145L550 250" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M445 155V270H535V250" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M570 250L665 155L760 250" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M655 165V270H745V250" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M790 250L870 180L950 250" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M860 190V260H940" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Horizon line -->
+  <line x1="150" y1="300" x2="1050" y2="300" stroke="url(#accent)" stroke-width="3" opacity="0.6"/>
+
+  <!-- Decorative futuristic circles -->
+  <circle cx="930" cy="100" r="34" stroke="#61F5FF" stroke-width="3" opacity="0.5"/>
+  <circle cx="930" cy="100" r="54" stroke="#9B7CFF" stroke-width="2" opacity="0.25"/>
+
+  <!-- Brand text -->
+  <text x="600" y="355"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="52"
+        letter-spacing="8"
+        fill="#EAFBFF"
+        font-weight="700">
+    FUTURISTIC LIFE
+  </text>
+
+  <!-- Subtitle -->
+  <text x="600" y="385"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="18"
+        letter-spacing="4"
+        fill="#8EDFFF"
+        opacity="0.8">
+    FUTURE COTTAGE COMMUNITY
+  </text>
+</svg>

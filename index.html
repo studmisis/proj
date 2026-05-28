@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="index.css" />
+		<link rel="icon" href="./img/logo.svg" />
+		<title>Futuristic Life</title>
+	</head>
+	<body>
+		<nav class="nav shell">
+			<button class="burger" id="burgerBtn" aria-label="Открыть меню">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+			<ul class="nav-list">
+				<li><a href="#main">Главная</a></li>
+				<li><a href="#about">О нас</a></li>
+				<li><a href="#projects">Примеры</a></li>
+				<li><a href="#contacts">Контакты</a></li>
+			</ul>
+		</nav>
+
+		<nav class="mobile-menu" id="mobileMenu" aria-label="Мобильное меню">
+			<ul class="mobile-menu-list">
+				<li><a href="#main" class="mobile-menu-link">Главная</a></li>
+				<li><a href="#about" class="mobile-menu-link">О нас</a></li>
+				<li><a href="#projects" class="mobile-menu-link">Примеры</a></li>
+				<li><a href="#contacts" class="mobile-menu-link">Контакты</a></li>
+			</ul>
+		</nav>
+
+		<header class="hero" id="main">
+			<div class="hero-content shell">
+				<h1>FUTURISTIC LIFE</h1>
+				<p>Построй свою мечту</p>
+			</div>
+		</header>
+
+		<main>
+			<section class="about" id="about">
+				<div class="shell">
+					<h2>
+						<span class="h2-l1">Архитектура,</span>
+						<span class="h2-l2">которая</span>
+						<span class="h2-l3">вдохновляет</span>
+					</h2>
+					<p>
+						Мы создаём дома, которые живут в гармонии с природой и временем.
+						Каждый проект — это уникальное пространство, где современные
+						технологии встречаются с безупречным вкусом. От концепции до
+						последнего штриха — мы воплощаем мечты в реальность.
+					</p>
+				</div>
+			</section>
+
+			<section class="projects" id="projects">
+				<div class="shell">
+					<h2>ПРИМЕРЫ РАБОТ</h2>
+				</div>
+				<div class="slider" aria-label="Слайдер работ">
+					<div class="slider-track" id="projectsTrack">
+						<img src="./img/home3.jpeg" alt="Проект 1" />
+						<img src="./img/home5.png" alt="Проект 2" />
+						<img src="./img/home4.jpeg" alt="Проект 3" />
+						<img src="./img/home9.jpg" alt="Проект 4" />
+					</div>
+					<div class="arrows" aria-hidden="true">← →</div>
+				</div>
+			</section>
+		</main>
+
+		<div class="bottom-block">
+			<section class="contacts" id="contacts">
+				<div class="shell contacts-content">
+					<button type="button" class="contact-btn" id="openModal">
+						Связаться с нами
+					</button>
+				</div>
+			</section>
+
+			<section class="map-block" aria-label="Карта">
+				<div class="shell">
+					<iframe
+						title="Карта офиса"
+						src="https://yandex.ru/map-widget/v1/?ll=37.617635%2C55.755814&z=11"
+						loading="lazy"
+					></iframe>
+				</div>
+			</section>
+
+			<footer class="footer">
+				<p>ООО "ХАТА" все права защищены</p>
+			</footer>
+		</div>
+
+		<dialog class="modal" id="contactModal">
+			<button class="modal-close" id="closeModalBtn" aria-label="Закрыть форму">×</button>
+			<h3 id="modalTitle">Оставьте заявку</h3>
+			<form class="contact-form" method="dialog">
+				<label>
+					Имя
+					<input type="text" name="name" placeholder="Ваше имя" required />
+				</label>
+				<label>
+					Телефон
+					<input
+						type="tel"
+						name="phone"
+						placeholder="+7 (___) ___-__-__"
+						required
+					/>
+				</label>
+				<button type="submit">Отправить</button>
+			</form>
+		</dialog>
+
+		<script>
+			// ── Modal ────────────────────────────────────
+			const modal = document.getElementById("contactModal");
+			const openModalBtn = document.getElementById("openModal");
+			const closeModalBtn = document.getElementById("closeModalBtn");
+
+			function closeModal() {
+				modal.close();
+				document.body.style.overflow = "";
+			}
+
+			function showModal() {
+				modal.showModal();
+				document.body.style.overflow = "hidden";
+			}
+
+			openModalBtn.addEventListener("click", showModal);
+			closeModalBtn.addEventListener("click", closeModal);
+
+			modal.addEventListener("click", (e) => {
+				const rect = modal.getBoundingClientRect();
+				if (
+					e.clientX < rect.left || e.clientX > rect.right ||
+					e.clientY < rect.top || e.clientY > rect.bottom
+				) {
+					closeModal();
+				}
+			});
+
+			modal.addEventListener("close", () => {
+				document.body.style.overflow = "";
+			});
+
+			// ── Active nav on scroll ─────────────────────
+			const navLinks = document.querySelectorAll(".nav-list a[href^='#']");
+			const sections = document.querySelectorAll("header[id], section[id]");
+
+			const sectionObserver = new IntersectionObserver((entries) => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						navLinks.forEach(link => {
+							link.classList.toggle(
+								"nav-active",
+								link.getAttribute("href") === "#" + entry.target.id
+							);
+						});
+					}
+				});
+			}, { threshold: 0.5 });
+
+			sections.forEach(section => sectionObserver.observe(section));
+
+			// ── Burger menu ──────────────────────────────
+			const burgerBtn = document.getElementById("burgerBtn");
+			const mobileMenu = document.getElementById("mobileMenu");
+
+			burgerBtn.addEventListener("click", () => {
+				const isOpen = mobileMenu.classList.toggle("mobile-menu_open");
+				burgerBtn.classList.toggle("burger_open", isOpen);
+			});
+
+			document.querySelectorAll(".mobile-menu-link").forEach((link) => {
+				link.addEventListener("click", () => {
+					mobileMenu.classList.remove("mobile-menu_open");
+					burgerBtn.classList.remove("burger_open");
+				});
+			});
+
+			// ── Infinite slider ──────────────────────────
+			const projectsTrack = document.getElementById("projectsTrack");
+			const originalSlides = Array.from(projectsTrack.children);
+			const slideCount = originalSlides.length;
+
+			[...originalSlides].reverse().forEach(slide => {
+				const clone = slide.cloneNode(true);
+				clone.setAttribute("aria-hidden", "true");
+				projectsTrack.prepend(clone);
+			});
+			originalSlides.forEach(slide => {
+				const clone = slide.cloneNode(true);
+				clone.setAttribute("aria-hidden", "true");
+				projectsTrack.appendChild(clone);
+			});
+
+			function getSlideStep() {
+				const slide = projectsTrack.querySelector("img");
+				const gap = parseFloat(getComputedStyle(projectsTrack).gap) || 12;
+				return slide.offsetWidth + gap;
+			}
+
+			function initSlider() {
+				projectsTrack.style.scrollBehavior = "auto";
+				projectsTrack.scrollLeft = getSlideStep() * slideCount;
+				requestAnimationFrame(() => {
+					projectsTrack.style.scrollBehavior = "";
+				});
+			}
+
+			window.addEventListener("load", initSlider);
+			window.addEventListener("resize", initSlider);
+
+			let isJumping = false;
+
+			projectsTrack.addEventListener("scroll", () => {
+				if (isJumping) return;
+				const step = getSlideStep();
+				const total = step * slideCount;
+				const max = step * slideCount * 2;
+
+				if (projectsTrack.scrollLeft <= 0) {
+					isJumping = true;
+					projectsTrack.style.scrollBehavior = "auto";
+					projectsTrack.scrollLeft += total;
+					requestAnimationFrame(() => {
+						projectsTrack.style.scrollBehavior = "";
+						isJumping = false;
+					});
+				} else if (projectsTrack.scrollLeft >= max) {
+					isJumping = true;
+					projectsTrack.style.scrollBehavior = "auto";
+					projectsTrack.scrollLeft -= total;
+					requestAnimationFrame(() => {
+						projectsTrack.style.scrollBehavior = "";
+						isJumping = false;
+					});
+				}
+			});
+
+			// ── Drag to scroll ───────────────────────────
+			let isDragging = false;
+			let startX = 0;
+			let startScrollLeft = 0;
+
+			projectsTrack.addEventListener("mousedown", (event) => {
+				isDragging = true;
+				projectsTrack.classList.add("is-dragging");
+				startX = event.pageX;
+				startScrollLeft = projectsTrack.scrollLeft;
+			});
+
+			projectsTrack.addEventListener("mousemove", (event) => {
+				if (!isDragging) return;
+				event.preventDefault();
+				const walk = event.pageX - startX;
+				projectsTrack.scrollLeft = startScrollLeft - walk;
+			});
+
+			projectsTrack.addEventListener("mouseup", () => {
+				isDragging = false;
+				projectsTrack.classList.remove("is-dragging");
+			});
+
+			projectsTrack.addEventListener("mouseleave", () => {
+				isDragging = false;
+				projectsTrack.classList.remove("is-dragging");
+			});
+		</script>
+	</body>
+</html>
