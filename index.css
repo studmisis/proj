@@ -379,6 +379,7 @@ body {
 /* ── Modal ────────────────────────────────── */
 
 dialog.modal {
+  margin: auto;
   width: min(92vw, 420px);
   background: #12151b;
   border-radius: 14px;
